@@ -87,12 +87,25 @@
       <div class="hero-orb o1"></div>
       <div class="hero-orb o2"></div>
       <div class="hero-grid"></div>
+      <div class="hero-grid-lit"></div>
+      <div class="hero-flashlight-glow"></div>
     </div>
 
     <div class="hero-content">
-      <div class="hero-eyebrow">
-        <span class="pulse-ring"></span>
-        <span>Available for opportunities</span>
+      <div class="hero-top-bar">
+        <div class="hero-eyebrow">
+          <span class="pulse-ring"></span>
+          <span>Available for opportunities</span>
+        </div>
+        <button type="button" class="flashlight-toggle" id="flashlightToggle" aria-pressed="false" aria-label="Toggle Flashlight Mode" title="Toggle Flashlight Mode (F)">
+          <span class="fl-indicator" aria-hidden="true"></span>
+          <svg class="fl-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"/>
+            <line x1="6" y1="6" x2="18" y2="6"/>
+            <line x1="12" y1="12" x2="12" y2="12.01"/>
+          </svg>
+          <span class="fl-label">Flashlight</span>
+        </button>
       </div>
 
       <h1 class="hero-h1">
@@ -148,6 +161,8 @@
       <div class="scroll-line-anim"></div>
       <span>Scroll</span>
     </div>
+
+    <div class="hero-flashlight-veil" aria-hidden="true"></div>
   </section>
 
   <!-- ═══════════════════ ABOUT ═══════════════════ -->

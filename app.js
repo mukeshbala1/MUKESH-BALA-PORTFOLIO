@@ -768,15 +768,16 @@ document.addEventListener('keydown', e => {
     // Card
     const card = document.createElement('div');
     card.className = 'mobile-cert-card';
+    card.style.setProperty('--clr', d.color);
     card.style.borderColor = d.color + '33';
     card.innerHTML = `
-      <div class="gc-icon" style="border:1px solid ${d.color};color:${d.color};box-shadow:0 0 16px ${d.color}33;background:rgba(0,0,0,0.2);">
+      <div class="gc-icon">
         <i class="fas fa-star"></i>
       </div>
-      <span class="gc-cat" style="color:${d.color};">${d.category}</span>
+      <span class="gc-cat">${d.category}</span>
       <h3>${d.title}</h3>
       <p>${d.provider}</p>
-      <div class="gc-bar" style="background:${d.color};box-shadow:0 0 10px ${d.color};"></div>
+      <div class="gc-bar"></div>
     `;
     card.addEventListener('click', () => openCertModal(i));
     track.appendChild(card);
@@ -793,6 +794,127 @@ document.addEventListener('keydown', e => {
     const idx = Math.round(track.scrollLeft / (track.scrollWidth / certsData.length));
     dotEls.forEach((d, i) => d.classList.toggle('active', i === idx));
   }, { passive: true });
+})();
+
+
+/* ════════════════════════════════════════
+   13. HERO FLASHLIGHT MODE
+   Smooth cursor spotlight + toggleable flashlight beam in #home
+════════════════════════════════════════ */
+(function initHeroFlashlight() {
+  const hero = document.getElementById('home');
+  const toggleBtn = document.getElementById('flashlightToggle');
+  if (!hero) return;
+
+  const rect = () => hero.getBoundingClientRect();
+  const initBox = rect();
+  let targetX = initBox.width * 0.5 || 450;
+  let targetY = initBox.height * 0.42 || 320;
+  let currentX = targetX;
+  let currentY = targetY;
+  let rafId = null;
+
+  function applyCoords(x, y) {
+    hero.style.setProperty('--fx', `${x.toFixed(1)}px`);
+    hero.style.setProperty('--fy', `${y.toFixed(1)}px`);
+  }
+
+  function step() {
+    currentX += (targetX - currentX) * 0.18;
+    currentY += (targetY - currentY) * 0.18;
+    applyCoords(currentX, currentY);
+
+    if (Math.abs(targetX - currentX) > 0.35 || Math.abs(targetY - currentY) > 0.35) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      currentX = targetX;
+      currentY = targetY;
+      applyCoords(currentX, currentY);
+      rafId = null;
+    }
+  }
+
+  function scheduleMove(clientX, clientY) {
+    const box = rect();
+    targetX = Math.max(0, Math.min(box.width, clientX - box.left));
+    targetY = Math.max(0, Math.min(box.height, clientY - box.top));
+    if (!rafId) rafId = requestAnimationFrame(step);
+  }
+
+  function updateRadius() {
+    const isNarrow = window.innerWidth <= 768;
+    hero.style.setProperty('--fl-radius', isNarrow ? '160px' : '230px');
+    hero.style.setProperty('--fl-glow-radius', isNarrow ? '240px' : '340px');
+  }
+  updateRadius();
+  window.addEventListener('resize', updateRadius, { passive: true });
+  applyCoords(currentX, currentY);
+
+  hero.addEventListener('mouseenter', (e) => {
+    hero.classList.add('hero-hovering');
+    scheduleMove(e.clientX, e.clientY);
+  });
+
+  hero.addEventListener('mousemove', (e) => {
+    if (!hero.classList.contains('hero-hovering')) {
+      hero.classList.add('hero-hovering');
+    }
+    scheduleMove(e.clientX, e.clientY);
+  }, { passive: true });
+
+  hero.addEventListener('mouseleave', () => {
+    hero.classList.remove('hero-hovering');
+  });
+
+  hero.addEventListener('touchstart', (e) => {
+    if (!e.touches.length) return;
+    hero.classList.add('hero-hovering');
+    scheduleMove(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  hero.addEventListener('touchmove', (e) => {
+    if (!e.touches.length) return;
+    scheduleMove(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+
+  // Brief lens flare pulse when clicking open space while Flashlight Mode is active
+  hero.addEventListener('click', (e) => {
+    if (!hero.classList.contains('flashlight-active')) return;
+    if (e.target.closest('a, button')) return;
+    scheduleMove(e.clientX, e.clientY);
+    const base = window.innerWidth <= 768 ? 160 : 230;
+    hero.style.setProperty('--fl-radius', `${base + 65}px`);
+    setTimeout(() => {
+      hero.style.setProperty('--fl-radius', `${base}px`);
+    }, 220);
+  });
+
+  function setFlashlightMode(enabled) {
+    hero.classList.toggle('flashlight-active', enabled);
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('active', enabled);
+      toggleBtn.setAttribute('aria-pressed', String(enabled));
+      const label = toggleBtn.querySelector('.fl-label');
+      if (label) label.textContent = enabled ? 'Flashlight On' : 'Flashlight';
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !hero.classList.contains('flashlight-active');
+      if (next) scheduleMove(e.clientX || (rect().left + rect().width * 0.5), e.clientY || (rect().top + rect().height * 0.42));
+      setFlashlightMode(next);
+    });
+  }
+
+  // Toggle with 'F' key when not typing in a form field
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() !== 'f' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable) return;
+    setFlashlightMode(!hero.classList.contains('flashlight-active'));
+  });
 })();
 
 
