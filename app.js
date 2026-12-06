@@ -127,16 +127,10 @@ window.addEventListener('load', () => {
 
   document.querySelectorAll('a, button, .work-item, .pg-card, .fbtn, .gc, .cf-submit, .social-pill, .nav-cta').forEach(el => {
     el.addEventListener('mouseenter', () => {
-      follower.style.width  = '60px';
-      follower.style.height = '60px';
-      follower.style.borderColor = 'rgba(212,168,83,0.8)';
-      follower.style.background  = 'rgba(212,168,83,0.06)';
+      follower.classList.add('cursor-hover');
     });
     el.addEventListener('mouseleave', () => {
-      follower.style.width  = '38px';
-      follower.style.height = '38px';
-      follower.style.borderColor = 'rgba(212,168,83,0.5)';
-      follower.style.background  = 'transparent';
+      follower.classList.remove('cursor-hover');
     });
   });
 })();
@@ -333,10 +327,10 @@ const projectData = {
 },
   auctionArena: {
   tag:   'Live Multiplayer',
-  title: 'Auction Arena Platform',
-  short: 'Real-time sports auction platform with live bidding.',
-  long:  'A full-stack multiplayer sports auction platform (IPL, Kabaddi, Football). Features include live socket-based bidding, synchronized server-side timers to prevent desync, a female AI voice announcer for live bids, smart purse/overseas cap enforcement, and Gemini AI-powered post-auction squad analysis with Excel export.',
-  tech:  ['React', 'Node.js', 'Socket.io', 'Supabase', 'Tailwind CSS'],
+  title: 'Auction Arena – Real-Time IPL Auction Platform',
+  short: '5,200+ registered users · 8,500+ auction rooms · ~500,000 daily requests',
+  long:  'Developed and deployed a full-stack IPL auction platform where users can create private auction rooms, participate in real-time bidding, build cricket teams, and analyse their squads using Gemini AI. Built using React.js, Node.js, Express.js, PostgreSQL, and Socket.IO with real-time synchronization, server-controlled timers, automatic bid validation, budget management, overseas player limits, voice alerts, and Excel export functionality — scaled to 5,200+ registered users, 8,500+ auction rooms, and ~500,000 daily requests with low-latency communication and performance optimization.',
+  tech:  ['React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Socket.IO', 'Gemini AI'],
   link:  'https://auctionarena.org' 
 },
   matrimonyApp: {
@@ -517,47 +511,47 @@ if (pModalOverlay) {
    8. CERT MODAL DATA + LOGIC
 ════════════════════════════════════════ */
 const certsData = [
-  { category:'WEB DEVELOPMENT', title:'React Portfolio Bootcamp', provider:'DevTown × Microsoft Student Chapter', color:'#c084fc',
+  { icon:'fab fa-react', category:'WEB DEVELOPMENT', title:'React Portfolio Bootcamp', provider:'DevTown × Microsoft Student Chapter', color:'#c084fc',
     description:'Completed hands-on bootcamp building portfolio projects using React, modern UI practices, and component-based architecture.',
     technologies:['React','JavaScript','HTML','CSS'], linkedinUrl:'https://www.linkedin.com/posts/activity-7331945250313175041-5jTI?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'HACKATHON', title:'Smart India Hackathon', provider:'GIET University', color:'#60a5fa',
+  { icon:'fas fa-lightbulb', category:'HACKATHON', title:'Smart India Hackathon', provider:'GIET University', color:'#60a5fa',
     description:'Shortlisted among 40+ teams in the SIH Internal Round. Built innovative solutions, demonstrated strong problem-solving and teamwork under competitive conditions.',
     technologies:['Innovation','Teamwork','Problem Solving'], linkedinUrl:'https://www.linkedin.com/posts/sweta-panda-220920294_hackathon-teamwork-innovation-ugcPost-7236796244428218368-7nnq?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'PROGRAMMING', title:'C++ and SQL Certification', provider:'Data Infotech Computer Education', color:'#f87171',
+  { icon:'fas fa-terminal', category:'PROGRAMMING', title:'C++ and SQL Certification', provider:'Data Infotech Computer Education', color:'#f87171',
     description:'Completed certification covering core C++ programming concepts and SQL database fundamentals including queries, joins, and schema design.',
     technologies:['C++','SQL','OOP','Database Design'], linkedinUrl:'https://www.linkedin.com/posts/activity-7122228247295135745-GlV5?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'CYBER SECURITY', title:'Cyber Security Workshop', provider:'Cyberyaan × GIET University', color:'#38bdf8',
+  { icon:'fas fa-shield-halved', category:'CYBER SECURITY', title:'Cyber Security Workshop', provider:'Cyberyaan × GIET University', color:'#38bdf8',
     description:'Attended hands-on workshop covering cyber security fundamentals, threat vectors, network security practices, and defensive strategies.',
     technologies:['Cyber Security','Networking','Threat Analysis','Defense'], linkedinUrl:'https://www.linkedin.com/posts/activity-7122227811792125952-jGjL?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'HACKATHON', title:'Hacknovation 2.0 — Participant', provider:'GIET University', color:'#fb923c',
+  { icon:'fas fa-rocket', category:'HACKATHON', title:'Hacknovation 2.0 — Participant', provider:'GIET University', color:'#fb923c',
     description:'Participated in Hacknovation 2.0 demonstrating innovation, teamwork, and rapid prototyping skills under time pressure before industry judges.',
     technologies:['Rapid Prototyping','Innovation','Teamwork'], linkedinUrl:'https://www.linkedin.com/posts/activity-7431773475226206208-Sx-m?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'AI / CLOUD', title:'Oracle Cloud AI Foundations Associate', provider:'Oracle University', color:'#f97316',
+  { icon:'fas fa-cloud', category:'AI / CLOUD', title:'Oracle Cloud AI Foundations Associate', provider:'Oracle University', color:'#f97316',
     description:'Earned Oracle certification covering AI fundamentals, machine learning workflows, Oracle Cloud Infrastructure (OCI) basics, and AI service integration.',
     technologies:['AI Fundamentals','OCI','Cloud','Machine Learning','Oracle'], linkedinUrl:'https://www.linkedin.com/posts/activity-7431775945189048321-2C4h?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'IOT', title:'Industry 4.0 and Industrial IoT', provider:'NPTEL', color:'#fbbf24',
+  { icon:'fas fa-microchip', category:'IOT', title:'Industry 4.0 and Industrial IoT', provider:'NPTEL', color:'#fbbf24',
     description:'Completed IIT-delivered NPTEL course on Industry 4.0, smart manufacturing, cyber-physical systems, and Industrial IoT architecture fundamentals.',
     technologies:['IoT','Industry 4.0','Smart Manufacturing','CPS','Automation'], linkedinUrl:'https://www.linkedin.com/posts/activity-7399921786194407424-qEZu?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'PYTHON', title:'The Joy of Computing Using Python', provider:'NPTEL', color:'#4ade80',
+  { icon:'fab fa-python', category:'PYTHON', title:'The Joy of Computing Using Python', provider:'NPTEL', color:'#4ade80',
     description:'Learned Python fundamentals, computational thinking, and algorithmic problem solving through IIT-delivered NPTEL course with graded programming assignments.',
     technologies:['Python','Computational Thinking','Algorithms','Data Structures'], linkedinUrl:'https://www.linkedin.com/posts/activity-7385959348973445120-mc3m?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'PROJECT', title:'Projectathon — 1st Prize Winner', provider:'GIET University', color:'#e879f9',
+  { icon:'fas fa-trophy', category:'PROJECT', title:'Projectathon — 1st Prize Winner', provider:'GIET University', color:'#e879f9',
     description:'Awarded 1st prize for delivering an innovative project with technical excellence, creative problem solving, and impactful presentation to faculty and industry judges.',
     technologies:['Project Development','Presentation','Innovation','Teamwork'], linkedinUrl:'https://www.linkedin.com/posts/activity-7373561680045203456-gMYb?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'INTERNSHIP', title:'Industry Exposure Program Internship', provider:'Hebble Academy', color:'#2dd4bf',
+  { icon:'fas fa-briefcase', category:'INTERNSHIP', title:'Industry Exposure Program Internship', provider:'Hebble Academy', color:'#2dd4bf',
     description:'Virtual internship with hands-on experience in Python development, AWS services, Git version control workflows, and cloud-based project deployment.',
     technologies:['Python','AWS','Git','Cloud','Linux','CI/CD'], linkedinUrl:'https://www.linkedin.com/posts/activity-7358041139960049664-MOup?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'DATA ANALYTICS', title:'Remote Sensing Data Analytics', provider:'ISRO — IIRS', color:'#22d3ee',
+  { icon:'fas fa-satellite', category:'DATA ANALYTICS', title:'Remote Sensing Data Analytics', provider:'ISRO — IIRS', color:'#22d3ee',
     description:"Completed ISRO's course on remote sensing data analytics for crop production forecasting and geospatial insights, offered by the Indian Institute of Remote Sensing.",
     technologies:['Remote Sensing','GIS','Geospatial','Data Analytics','Python'], linkedinUrl:'https://www.linkedin.com/posts/activity-7356929231903186946-4KkY?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
@@ -565,11 +559,11 @@ const certsData = [
   //   description:'Completed AWS Developer certification training — cloud-native application development, Lambda functions, S3, DynamoDB, API Gateway, and core AWS services.',
   //   technologies:['AWS','Lambda','S3','DynamoDB','API Gateway','Cloud'], linkedinUrl:'https://www.linkedin.com/posts/activity-7343900108851167232-k33B?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'BUSINESS', title:'Introduction to Corporate Actions', provider:'TCS iON', color:'#818cf8',
+  { icon:'fas fa-chart-line', category:'BUSINESS', title:'Introduction to Corporate Actions', provider:'TCS iON', color:'#818cf8',
     description:'Completed course on financial corporate actions, business processes, and their impact on investors and financial markets from a technology and operations perspective.',
     technologies:['Finance','Corporate Finance','Business','FinTech'], linkedinUrl:'https://www.linkedin.com/posts/activity-7329529703373905921-cz5x?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'PROGRAMMING', title:'Python + MySQL Internship', provider:'GIET University', color:'#f43f5e',
+  { icon:'fas fa-database', category:'PROGRAMMING', title:'Python + MySQL Internship', provider:'GIET University', color:'#f43f5e',
     description:'Internship focused on Python programming with MySQL integration — CRUD operations, stored procedures, database schema design, and mini project delivery.',
     technologies:['Python','MySQL','CRUD','Database Design','Stored Procedures'], linkedinUrl:'https://www.linkedin.com/posts/activity-7245416537883320321-TQ86?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
@@ -581,29 +575,29 @@ const certsData = [
   //   description:'Deloitte virtual job simulation — hands-on data analysis, forensic technology application, and deriving actionable business insights from real industry datasets.',
   //   technologies:['Data Analysis','Business Analytics','Excel','Tableau','Forensic Tech'], linkedinUrl:'https://www.linkedin.com/posts/activity-7342225518211043330-I8n2?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'DESIGN & UX', title:'UX Design Foundations', provider:'Google (Coursera)', color:'#a3e635',
+  { icon:'fas fa-pen-ruler', category:'DESIGN & UX', title:'UX Design Foundations', provider:'Google (Coursera)', color:'#a3e635',
     description:'Google UX Design course covering user research, wireframing, prototyping, usability testing, accessibility, and the end-to-end user-centered design process.',
     technologies:['UX Design','User Research','Wireframing','Prototyping','Accessibility','Design Thinking'], linkedinUrl:'https://www.linkedin.com/posts/activity-7423773435803226113-WXix?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'AI / ML', title:'AI-ML Virtual Internship', provider:'AICTE × Google for Developers × EduSkills', color:'#5f969f',
+  { icon:'fas fa-brain', category:'AI / ML', title:'AI-ML Virtual Internship', provider:'AICTE × Google for Developers × EduSkills', color:'#5f969f',
     description:'Completed 10-week AICTE Virtual Internship in Artificial Intelligence & Machine Learning, supported by Google for Developers India Edu Program. Achieved Grade O (Outstanding: 90–100). Hosted at GIET University, January–March 2026.',
     technologies:['Artificial Intelligence','Machine Learning','Python','Deep Learning','Google for Developers'], linkedinUrl:'https://www.linkedin.com/posts/activity-7438811853989969920-kOGn?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'Data Science', title:'Data Analytics with Python', provider:'NPTEL × IIT Roorkee', color:'#6e5431',
+  { icon:'fas fa-chart-bar', category:'Data Science', title:'Data Analytics with Python', provider:'NPTEL × IIT Roorkee', color:'#6e5431',
     description:'Successfully completed the 12-week course "Data Analytics with Python" funded by the Ministry of Education, Govt. of India. Achieved a consolidated score of 55% with 4 recommended credits. January–April 2026.',
     technologies:['Python', 'Data Analytics', 'NPTEL', 'Swayam'], linkedinUrl:'https://www.linkedin.com/posts/mukeshbala143_nptel-iitroorkee-python-share-7468004433218543616-SrY2/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' },
 
-  { category:'Generative AI', title:'Prompt Engineering', provider:'Infosys Springboard', color:'#34627c',
+  { icon:'fas fa-robot', category:'Generative AI', title:'Prompt Engineering', provider:'Infosys Springboard', color:'#34627c',
     description:'Successfully completed the "Prompt Engineering" course through Infosys Springboard. Acquired skills in crafting effective prompts for Generative AI applications. Issued on May 27, 2026.',
     technologies:['Prompt Engineering', 'Generative AI', 'Infosys Springboard', 'LLMs'], linkedinUrl:'https://www.linkedin.com/posts/mukeshbala143_infosysspringboard-promptengineering-generativeai-share-7468004822730895360-eT1j/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE' }, 
     
   {
-  category: 'Web Development',title: 'MERN Full Stack Development with Project',provider: 'AICTE × EduSkills × National Internship Portal',color: '#4b8025',
+  icon:'fas fa-code', category: 'Web Development',title: 'MERN Full Stack Development with Project',provider: 'AICTE × EduSkills × National Internship Portal',color: '#4b8025',
   description: 'Successfully completed the 8-week MERN Full Stack Development with Project Virtual Internship organized by AICTE and EduSkills. Gained hands-on experience in building full-stack web applications using the MERN stack and working on real-world development projects.',
   technologies: ['MongoDB','Express.js','React.js','Node.js','JavaScript','REST API'], linkedinUrl: 'https://www.linkedin.com/posts/mukeshbala143_excited-to-share-another-milestone-in-share-7485959624450523137-CTCy/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE'},
   
   {
-  category: 'UI/UX Design',title: 'Design Fundamentals with AI',provider: 'Adobe × YuWaah × UNICEF',color: '#FF0000',
+  icon:'fas fa-palette', category: 'UI/UX Design',title: 'Design Fundamentals with AI',provider: 'Adobe × YuWaah × UNICEF',color: '#FF0000',
   description: 'Successfully completed the Design Fundamentals with AI course offered by Adobe through the YuWaah Passport to Earning initiative in collaboration with UNICEF. Achieved a score of 97.5% while learning AI-assisted design, creativity, and design thinking.',
   technologies: [ 'Adobe', 'AI Design', 'UI/UX Design', 'Design Thinking', 'Generative AI'], linkedinUrl: 'https://www.linkedin.com/posts/mukeshbala143_adobe-ai-design-share-7482875077496131584-AyFI/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnzwmEBlPSGS1jS2pZ2OA4hy6uQAA6S4wE'},
 ];
@@ -772,7 +766,7 @@ document.addEventListener('keydown', e => {
     card.style.borderColor = d.color + '33';
     card.innerHTML = `
       <div class="gc-icon">
-        <i class="fas fa-star"></i>
+        <i class="${d.icon || 'fas fa-certificate'}"></i>
       </div>
       <span class="gc-cat">${d.category}</span>
       <h3>${d.title}</h3>
