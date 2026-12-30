@@ -323,7 +323,7 @@
       <!-- Filter bar -->
       <div class="filter-bar">
         <button class="fbtn active" data-filter="all">All <span id="projectCountSpan"
-            style="opacity:0.5;margin-left:5px;font-size:0.7rem;">10</span></button>
+            style="opacity:0.5;margin-left:5px;font-size:0.7rem;">11</span></button>
         <button class="fbtn" data-filter="fullstack">Full Stack</button>
         <button class="fbtn" data-filter="iot">IoT &amp; Mobile</button>
         <button class="fbtn" data-filter="ml">AI / ML</button>
@@ -344,6 +344,17 @@
           <div class="pgc-foot">
             <div class="pgc-tech"><span>ESP32</span><span>NRF24L01+</span><span>Android</span><span>Firebase</span>
             </div>
+            <div class="pgc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+          </div>
+        </div>
+
+        <div class="pg-card" data-project="sweety" data-cat="fullstack analytics" role="button" tabindex="0" aria-label="View Sweety project details">
+          <div class="pgc-tag">Healthcare &amp; Full Stack</div>
+          <div class="pgc-icon"><i class="fas fa-heart-pulse"></i></div>
+          <h3 class="pgc-title">Sweety – Blood Glucose Tracker</h3>
+          <p class="pgc-desc">Secure glucose tracking with four daily reading slots, personalized tracking ranges, reading history, and interactive daily and monthly reports.</p>
+          <div class="pgc-foot">
+            <div class="pgc-tech"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>PostgreSQL</span></div>
             <div class="pgc-arrow"><i class="fas fa-arrow-up-right"></i></div>
           </div>
         </div>
@@ -526,6 +537,9 @@
       <a class="pmodal-gh" id="pmLink" target="_blank" rel="noopener">
         <i class="fab fa-github"></i> View on GitHub
       </a>
+      <a class="pmodal-gh" id="pmSourceLink" target="_blank" rel="noopener noreferrer" style="display:none">
+        <i class="fab fa-github"></i> View Source Code
+      </a>
     </div>
   </div>
 
@@ -557,6 +571,7 @@
   </footer>
 
   <script src="app.js"></script>
+  <script src="sweety-project.js"></script>
   <script>
     // Sync active project count
     const countSpan = document.getElementById('projectCountSpan');
